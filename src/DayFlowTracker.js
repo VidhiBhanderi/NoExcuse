@@ -155,8 +155,8 @@ export default function DayFlowTracker() {
         <header style={{ marginBottom: 20 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
             <div>
-              <h1 style={{ fontSize: 28, fontWeight: 800, margin: 0, color: "#fff", letterSpacing: -1, lineHeight: 1.1 }}>Day<span style={{ color: "#6C5CE7" }}>Flow</span></h1>
-              <p style={{ margin: "2px 0 0", fontSize: 11, color: "#555", letterSpacing: 2, textTransform: "uppercase", fontFamily: "'JetBrains Mono', monospace" }}>7:00 AM → 11:00 PM</p>
+              <h1 style={{ fontSize: 28, fontWeight: 800, margin: 0, color: "#fff", letterSpacing: -1, lineHeight: 1.1 }}>No<span style={{ color: "#6C5CE7" }}>Excuse</span></h1>
+              <p style={{ margin: "2px 0 0", fontSize: 11, color: "#555", letterSpacing: 2, textTransform: "uppercase", fontFamily: "'JetBrains Mono', monospace" }}>no excuses. just execute.</p>
             </div>
             {isToday && currentBlock && (
               <div style={{ background: `${currentBlock.color}18`, border: `1px solid ${currentBlock.color}40`, borderRadius: 12, padding: "8px 14px", maxWidth: 200 }}>

@@ -1,66 +1,151 @@
-# 🚀 DayFlow — Deployment Guide
+# 🚀 NoExcuse — no excuses. just execute.
 
-## Option 1: Deploy on Vercel (Recommended — FREE, 2 minutes)
+**NoExcuse** is a sleek, dark-themed daily routine tracker built with React. Plan your day in time blocks from 7 AM to 11 PM, track completions, and build better habits — all from your browser.
 
-### Step 1: Create a GitHub account (skip if you have one)
-- Go to **https://github.com** and sign up
+> Your data never leaves your device. Everything is stored in the browser's local storage.
 
-### Step 2: Upload this project to GitHub
-1. Go to **https://github.com/new**
-2. Name it **dayflow-tracker**, keep it Public, click **Create repository**
-3. Click **"uploading an existing file"** link
-4. Drag & drop the entire **dayflow-app** folder contents (all files/folders)
-5. Click **Commit changes**
+---
 
-### Step 3: Deploy on Vercel
-1. Go to **https://vercel.com** → Sign up with GitHub
-2. Click **"Add New Project"**
-3. Find **dayflow-tracker** in your repo list → click **Import**
+## ✨ Features
+
+- **📅 Timeline & List Views** — Visualise your day as a vertical timeline or a simple list
+- **✅ One-Tap Completion** — Mark time blocks as done with a single click
+- **📊 Daily Stats** — See tasks completed, progress %, and productive hours at a glance
+- **📝 Fully Customisable Blocks** — Add, edit, or delete activities with custom name, emoji, color, time range, and category
+- **📆 Date Navigation** — Browse past and future days with a built-in week picker
+- **🏷️ Category Breakdown** — Activities are grouped into Routine, Health, Productivity, Growth, and Wellness
+- **🔴 Live "Now" Indicator** — Highlights whichever block you should be working on right now
+- **📱 PWA Ready** — Add to your phone's home screen for an app-like experience
+- **🌙 Dark Mode Only** — Beautiful dark UI with a subtle grid background and smooth animations
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Framework | React 18 |
+| Build Tool | Create React App (react-scripts 5) |
+| Styling | CSS-in-JS (inline styles) |
+| Fonts | DM Sans, JetBrains Mono (Google Fonts) |
+| Storage | Browser localStorage |
+| PWA | Web App Manifest |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org) (LTS version recommended)
+
+### Run Locally
+
+```bash
+# Clone the repository
+git clone https://github.com/VidhiBhanderi/NoExcuse.git
+cd NoExcuse
+
+# Install dependencies
+npm install
+
+# Start the dev server
+npm start
+```
+
+The app will open automatically at **http://localhost:3000**.
+
+### Production Build
+
+```bash
+npm run build
+```
+
+The optimised output will be in the `build/` folder, ready for deployment.
+
+---
+
+## ☁️ Deployment
+
+### Vercel (Recommended)
+
+1. Push the repo to GitHub (already done ✅)
+2. Go to [vercel.com](https://vercel.com) → Sign up with GitHub
+3. Click **Add New Project** → Import your repo
 4. Framework Preset will auto-detect as **Create React App**
-5. Click **Deploy** — wait ~60 seconds
-6. Done! You'll get a live URL like: `https://dayflow-tracker.vercel.app`
+5. Click **Deploy** — done in ~60 seconds
 
-### Step 4: Add to your phone home screen (acts like an app!)
-- **Android**: Open your URL in Chrome → tap ⋮ menu → "Add to Home Screen"
-- **iPhone**: Open in Safari → tap Share → "Add to Home Screen"
+### Netlify
 
----
+1. Run `npm run build` locally
+2. Go to [app.netlify.com/drop](https://app.netlify.com/drop)
+3. Drag the `build/` folder onto the page
+4. Get your live URL instantly
 
-## Option 2: Deploy on Netlify (Also FREE)
+### Install as a Phone App (PWA)
 
-1. Go to **https://app.netlify.com/drop**
-2. First, build the project locally:
-   - Install Node.js from https://nodejs.org
-   - Open terminal in the project folder
-   - Run: `npm install` then `npm run build`
-3. Drag the **build/** folder onto Netlify's page
-4. Get your live URL instantly!
+- **Android**: Open your deployed URL in Chrome → ⋮ menu → *Add to Home Screen*
+- **iPhone**: Open in Safari → Share → *Add to Home Screen*
 
 ---
 
-## Option 3: Run Locally on Your Computer
+## 🎨 Customisation
 
-1. Install Node.js from **https://nodejs.org** (LTS version)
-2. Open terminal/command prompt in the project folder
-3. Run these commands:
-   ```
-   npm install
-   npm start
-   ```
-4. Opens automatically at **http://localhost:3000**
+### Default Schedule
+
+Edit the `DEFAULT_BLOCKS` array in [`src/DayFlowTracker.js`](src/DayFlowTracker.js) to change the starting schedule for new days. Each block has:
+
+```js
+{
+  id: "b1",
+  habit: "Wake Up & Morning Routine",
+  emoji: "🌅",
+  start: "07:00",
+  end: "07:30",
+  color: "#FF6B35",
+  category: "routine"   // routine | health | productivity | growth | wellness
+}
+```
+
+### Categories
+
+Categories and their colours are defined in the `CATEGORIES` object in the same file.
+
+### In-App Editing
+
+You can also add, edit, and delete blocks directly from the app UI — no code changes needed.
 
 ---
 
-## Your Data
-- All data is saved in your browser's local storage
-- It stays on YOUR device — nothing is sent to any server
-- If you clear browser data, your tracking history will be lost
-- Tip: Use the same browser each time to keep your data
+## 📂 Project Structure
+
+```
+noexcuse/
+├── public/
+│   ├── index.html          # HTML entry point
+│   └── manifest.json       # PWA manifest
+├── src/
+│   ├── DayFlowTracker.js   # Main app component (all UI & logic)
+│   └── index.js            # React DOM entry point
+├── package.json
+└── README.md
+```
 
 ---
 
-## Customization Tips
-- Edit `DEFAULT_BLOCKS` in `src/DayFlowTracker.js` to change your default schedule
-- You can also add/edit/delete blocks directly in the app UI
+## 💾 Data & Privacy
 
-Enjoy building better habits! 💪
+- All data is stored in your browser's **localStorage** — nothing is sent to any server
+- Each day's schedule and completions are saved under the key `dayflow-YYYY-MM-DD`
+- Your customised block layout is persisted in `dayflow-config`
+- **Clearing browser data will erase your tracking history** — use the same browser to keep your data
+
+---
+
+## 📄 License
+
+This project is open source. Feel free to fork and customise it for your own routine.
+
+---
+
+Built with 💜 — no excuses. just execute.
